@@ -1,0 +1,317 @@
+﻿:root {
+    --bg: #0e0f12;
+    --card: #151821;
+    --muted: #9aa4b2;
+    --text: #e8ecf1;
+    --brand: #6fa8ff;
+    --ok: #34c759;
+    --err: #ff5a5f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+
+body {
+    margin: 0;
+    font-family: system-ui,Segoe UI,Roboto,Arial;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin-inline: auto;
+}
+
+header {
+    padding: 24px 0;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+}
+
+    .tabs button {
+        background: #1c2030;
+        color: var(--text);
+        border: 1px solid #263049;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .tabs .active {
+        outline: 2px solid var(--brand);
+    }
+
+.panel {
+    display: none;
+}
+
+    .panel.active {
+        display: block;
+    }
+
+.card {
+    background: var(--card);
+    padding: 16px;
+    border: 1px solid #263049;
+    border-radius: 14px;
+    margin: 12px 0 18px;
+}
+
+.grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+input, select {
+    background: #1b1f2b;
+    color: var(--text);
+    border: 1px solid #2a3550;
+    padding: 10px 12px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.btn {
+    background: var(--brand);
+    color: #061126;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .table th, .table td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #242d46;
+        text-align: left;
+    }
+
+    .table tr:hover {
+        background: #1a1f2d;
+    }
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.card-car img {
+    width: 70%;
+    height: 260px; /* bir az böyütmək istəyirsənsə 240-280px arası ideal */
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #111;
+    display: block;
+    margin: 0 auto;
+}
+
+
+.card-car {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #181818;
+    box-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+.card-body {
+    padding: 12px;
+    display: grid;
+    gap: 6px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action {
+    border: 1px solid #2a3550;
+    background: #1b1f2b;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.preview {
+    max-height: 80px;
+    border-radius: 10px;
+    border: 1px dashed #314067;
+}
+
+.hidden {
+    display: none;
+}
+
+.toast {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    background: #1b1f2b;
+    border: 1px solid #2a3550;
+    padding: 12px 14px;
+    border-radius: 12px;
+    min-width: 220px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+
+    .toast.ok {
+        border-color: #1d3f2a;
+        color: #b9ffd3;
+    }
+
+    .toast.err {
+        border-color: #4a1c22;
+        color: #ffd2d2;
+    }
+
+.tf-btn {
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+    .tf-btn.btn-fill {
+        background-color: #4a6cff;
+        color: white;
+        border: none;
+    }
+
+        .tf-btn.btn-fill:hover {
+            background-color: #3a55cc;
+        }
+
+    .tf-btn.btn-outline {
+        background-color: transparent;
+        color: white;
+        border: 1px solid #4a6cff;
+    }
+
+        .tf-btn.btn-outline:hover {
+            background-color: #4a6cff;
+            color: white;
+        }
+
+
+
+@media (max-width:800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+/* Sabit yuxarıda qalan form hissəsi */
+.car-form-container {
+    position: sticky;
+    top: 0; /* səhifənin yuxarı hissəsinə yapışsın */
+    background-color: #0e0e0e; /* arxa fon, səhifə ilə eyni rəngdə */
+    z-index: 100; /* üst layda qalsın */
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+    .filter-bar input,
+    .filter-bar select {
+        flex: 1;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #333;
+        background-color: #1a1a1a;
+        color: #fff;
+    }
+
+    .filter-bar button {
+        padding: 8px 16px;
+        background-color: #4e7eff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+    }
+
+        .filter-bar button:hover {
+            background-color: #3668f0;
+        }
+/* --- Car grid --- */
+#cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    margin-bottom: 10px; /* Pagination üçün yaxın məsafə */
+    justify-items: center; /* Kartlar ortada düzülür */
+}
+
+/* --- Pagination --- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0 40px 0; /* üst və alt boşluq balanslı */
+}
+
+/* --- Pagination düymələri --- */
+.page-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1f1f1f;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .page-btn.active {
+        background-color: #007bff;
+        color: #fff;
+        box-shadow: 0 0 8px #007bff80;
+    }
+
+    .page-btn:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+    }

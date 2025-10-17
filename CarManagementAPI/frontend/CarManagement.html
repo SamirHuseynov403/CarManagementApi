@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Management System</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <header class="container">
+        <h1>Car Management System</h1>
+        <nav class="tabs">
+            <button id="tab-brands" class="active">Brands</button>
+            <button id="tab-cars">Cars</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Brands Panel -->
+        <section id="panel-brands" class="panel active">
+            <h2>Brands</h2>
+            <form id="brand-form" class="card">
+                <div class="grid">
+                    <input type="text" id="brand-name" placeholder="Brand name" required maxlength="100" />
+                    <input type="text" id="brand-country" placeholder="Country (optional)" maxlength="100" />
+                </div>
+                <br />
+                <div class="grid grid-2">
+                    <button type="submit" class="btn btn-primary">Add Brand</button>
+                    <button type="button" id="brand-clear-btn" class="btn">Clear</button>
+                </div>
+            </form>
+
+            <table class="table" id="brands-table">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Country</th><th>Created</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- Cars Panel -->
+        <section id="panel-cars" class="panel">
+            <h2>Cars</h2>
+            <div class="car-form-container">
+                <div class="filter-bar">
+                    <input type="text" id="search-model" placeholder="Axtarış: modelə görə..." />
+                    <br />
+                    <select id="filter-brand">
+                        <option value="">Bütün markalar</option>
+                    </select>
+                    <select id="sort-price">
+                        <option value="">Sıralama yoxdur</option>
+                        <option value="price_asc">Qiymət: artan</option>
+                        <option value="price_desc">Qiymət: azalan</option>
+                    </select>
+
+                    <br />
+                    <button id="clear-filter" class="btn">Sıfırla</button>
+                </div>
+                <form id="car-form" class="card" enctype="multipart/form-data">
+                    <div class="grid grid-4">
+                        <input type="text" id="car-model" placeholder="Model" required maxlength="100" />
+                        <input type="number" id="car-year" placeholder="Year" required min="1900" max="2100" />
+                        <input type="text" id="car-color" placeholder="Color (optional)" maxlength="50" />
+                        <input type="number" id="car-price" placeholder="Price" required min="0" step="0.01" />
+                        <select id="car-brand" required></select>
+                        <input type="file" id="car-image" accept="image/png,image/jpeg" />
+                        <img id="image-preview" class="preview hidden" alt="preview" />
+                    </div>
+                    <br />
+                    <div class="grid grid-4">
+                        <button type="submit" class="btn btn-primary">Add Car</button>
+                        <button id="clear-btn" class="btn">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="cars-grid" class="grid-cards"></div>
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
